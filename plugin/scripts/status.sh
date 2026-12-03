@@ -31,10 +31,12 @@ for file in "$brain"/prefs/*.md; do
   else
     echo "  $name: empty, $where"
   fi
-  # Measured as the hook measures it: see the budgets in lib.sh.
-  text=$(body "$file")
-  if [ "${#text}" -gt "$PREFS_BUDGET" ]; then
-    echo "  PROBLEM: $name.md is longer than the $PREFS_BUDGET characters a session can load, so sessions only see the start of it. Shorten it."
+  # The most the hook shows of one file is its whole budget less the overhead,
+  # which it gets when no other preferences file applies. Counted as the hook
+  # counts it: see body_size in lib.sh.
+  room=$((PREFS_BUDGET - PREFS_OVERHEAD))
+  if [ "$(body_size "$file")" -gt "$room" ]; then
+    echo "  PROBLEM: $name.md is longer than the $room characters a session can load, so sessions only see the start of it. Shorten it."
   fi
 done
 [ "$count" -eq 0 ] && echo "  none saved (add one with /dotfactory:remember)"

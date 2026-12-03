@@ -9,3 +9,9 @@ plugin/.claude-plugin/types/
 
 # Left by docs/demo/record.sh so the docs can quote a real run
 docs/demo/last-run-brain/
+
+# Written by each run of claude plugin eval
+plugin/evals/results/
+
+# The copy of the plugin that tests/eval.sh runs the eval suite on, and its results
+.eval/

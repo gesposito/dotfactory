@@ -27,6 +27,8 @@ What I said decides the kind:
 
 If it's unclear, ask me.
 
+An expert costs more than the other two kinds. Every question waits on another session, and what comes back is that session's summary, not everything it knows. It's the right kind when the session holds what an entry can't: a long history, access my other projects don't have, or work still in progress. If what I describe could be written down as steps, say so and offer notes instead. The choice is mine.
+
 ## How the entry gets used
 
 - At the start of every session, a hook prints one line per tool: its name, its kind and its `description`. That line decides whether a session reaches for the tool at all.
@@ -36,7 +38,7 @@ If it's unclear, ask me.
 
 1. Learn what the tool does.
    - **Repo:** read its README, its manifest and its entry points. Only read. Don't run it, because tools can cost money or change things. Don't open files that hold secrets, such as `.env` files or a `secrets/` folder. `.env.example` is fine and is the place to learn variable names.
-   - **Expert:** ask me what it knows and what it needs to be sent. If I say so, you may instead send that session one message asking it to describe both.
+   - **Expert:** ask me what it knows, what it needs to be sent, and what its reply should look like. If I say so, you may instead send that session one message asking it to describe all three.
    - **Notes:** use what I told you, and ask for any step that's missing.
 2. Write `BRAIN/tools/<name>.md` in the shape below. If the file already exists, update it instead of starting over.
 3. Show me the `description` line and ask whether it's right.
@@ -60,7 +62,7 @@ Two or three sentences.
 ## How to use it
 
 Repo: the exact commands, written to work from another project's folder. Say which only read, and which cost money or change things.
-Expert: what to send it, including the context it needs, and what comes back.
+Expert: what to send it, including the context it needs, and the reply to ask for: its shape and how long, such as "at most five findings, one line each". A session that asks for that gets an answer it can use without a second question.
 Notes: the steps.
 
 ## Needs

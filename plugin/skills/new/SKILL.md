@@ -31,7 +31,7 @@ Follow them for every choice below. Where they say nothing about a choice you ha
 
 Look at the tools in the session-start note, or at the files in `BRAIN/tools/`. Each has a description that says when to use it.
 
-A tool whose description says it helps when a project is started is part of this setup, whatever the job: naming, licensing, repository setup or something else I've registered. Read its file and use it the way the file says. An expert is a session you consult: send it the question and the context its file asks for, and wait for the reply.
+A tool whose description says it helps when a project is started is part of this setup, whatever the job: naming, licensing, repository setup or something else I've registered. Read its file and use it the way the file says. An expert is a session you consult: send it the question and the context its file asks for, ask for the reply its file describes, and wait for it.
 
 Leave tools for other jobs alone. Where no tool covers a step below, do that step yourself.
 
@@ -52,7 +52,7 @@ Let me pick one, ask for more, or type my own. If the project is going into the 
 - If we're in an empty folder whose name differs from the chosen name, scaffold here anyway and use the chosen name inside the project. Don't rename the folder you're running in. Give me the `mv` command for it at the end.
 - Use the ecosystem's own init tool (`cargo init`, `bun init`, `npm init -y` and so on) instead of writing manifest files by hand. Then adjust the result to match my preferences.
 - Run `git init` if the init tool didn't.
-- Write a short `CLAUDE.md`: what the project is for, and the commands to build, test and run it.
+- Write a short `CLAUDE.md`: a sentence or two on what the project is for, then only what a later session couldn't tell from the files. Leave out the ecosystem's standard build, test and run commands. Record a command only when it differs from the standard one.
 - Stop there. The result is an empty project that builds: no features, and no example code beyond what the init tool creates.
 - Don't commit unless my preferences say to.
 

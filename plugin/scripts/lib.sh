@@ -12,6 +12,7 @@
 # stays under Claude Code's limit either way. What matters is that text is
 # measured and cut with the same unit.
 PREFS_BUDGET=5500 # shared by every preferences file that applies
+PREFS_OVERHEAD=300 # what a file's lead line and cut note take out of its share
 TOOLS_BUDGET=2000
 
 # Turns a leading ~/ into the home folder.
@@ -62,6 +63,19 @@ field() {
 }
 
 # True if the file's body has a line that is neither blank nor a heading.
+# The size of a file's text as the hook counts it when it decides where to cut:
+# every line plus its line break. status.sh uses the same count, so a file it
+# calls short enough is a file the hook shows whole.
+body_size() {
+  body "$1" | {
+    _size=0
+    while IFS= read -r _line; do
+      _size=$((_size + ${#_line} + 1))
+    done
+    echo "$_size"
+  }
+}
+
 has_content() {
   [ -f "$1" ] && body "$1" | grep -qvE '^[[:space:]]*(#.*)?$'
 }

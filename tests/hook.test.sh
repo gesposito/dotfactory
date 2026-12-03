@@ -240,6 +240,38 @@ git init -q "$tmp/brain"
 out=$(sh "$status")
 check "status: a brain that is its own repository reports its changes" has "uncommitted change(s)"
 
+# A file the hook cuts must be a file status flags, and the other way round.
+# Status used to flag only a file past the whole budget, so a file a little
+# under it was cut in every session while status said nothing was wrong. The
+# sizes below step one character at a time across the point where the hook
+# starts cutting a file that loads alone.
+filler=$(printf '%099d' 0)
+disagreed=""
+cuts=0
+k=60
+while [ "$k" -le 100 ]; do
+  setup
+  {
+    echo "# General preferences"
+    i=0
+    while [ "$i" -lt 51 ]; do
+      echo "$filler"
+      i=$((i + 1))
+    done
+    printf "%0${k}d\n" 0
+  } >"$tmp/brain/prefs/general.md"
+  run_hook startup
+  if has "Cut here to fit"; then cut=yes; cuts=$((cuts + 1)); else cut=no; fi
+  out=$(sh "$status")
+  if has "PROBLEM: general.md"; then flagged=yes; else flagged=no; fi
+  [ "$cut" = "$flagged" ] || disagreed="$disagreed $k"
+  k=$((k + 1))
+done
+crossed=no
+[ "$cuts" -gt 0 ] && [ "$cuts" -lt 41 ] && crossed=yes
+check "status: the sizes tried cross the point where the hook cuts ($cuts of 41 cut)" [ "$crossed" = yes ]
+check "status: flags a preferences file exactly when the hook cuts it (disagreed at:${disagreed:- none})" [ -z "$disagreed" ]
+
 # pane-data.sh feeds the dotfactory pane. hooks/pane.tsx depends on these exact records.
 setup
 write_tools

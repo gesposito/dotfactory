@@ -21,7 +21,7 @@ The recording runs real commands against a throwaway brain. [The walkthrough](do
 A tool is reached one of three ways:
 
 - **Repo:** code in a folder. A session reads the entry and runs its commands.
-- **Expert:** another Claude Code session of yours, with its own knowledge. A session in any project messages it by name with a question and waits for the reply. An expert has to be running to answer, so keep it open or in the background.
+- **Expert:** another Claude Code session of yours, with its own knowledge. A session in any project messages it by name with a question and waits for the reply. An expert has to be running to answer, so keep it open or in the background. Each question waits on that session and gets its summary back, so an expert is worth it when the session holds what you can't write down: a long history, access your other projects don't have, or work in progress. Otherwise notes do the job.
 - **Notes:** steps written in the entry itself.
 
 The same job can be backed differently by different people. One person's naming is an expert session, another's is a page of notes. The plugin doesn't care which.
@@ -88,7 +88,7 @@ Every session is told to follow the preferences that apply and to use the tools 
 
 | Say or type | What happens |
 |---|---|
-| `/dotfactory:new` | Starts a project: applies your preferences, uses the tools you registered for new projects (naming, licensing, anything), scaffolds it and records it. Offered automatically when a session starts in an empty folder. |
+| `/dotfactory:new` | Starts a project: applies your preferences, uses the tools you registered for new projects (naming, licensing, anything), scaffolds it and records it. A session that starts in an empty folder runs it when what you ask for amounts to a new project. |
 | `/dotfactory:remember <preference>` | Saves a lasting preference to the brain. |
 | `/dotfactory:add-tool <path>` | Registers a repo as a tool. |
 | `/dotfactory:add-tool session <name>` | Registers an expert session. |
@@ -157,7 +157,9 @@ plugin/                the plugin
   types/index.d.ts     the shape of the data the pane keeps
   scripts/             session-start.sh, status.sh, pane-data.sh, brain-path.sh, lib.sh
   tests/pane.test.tsx  tests for the pane
+  evals/               eval cases: a prompt, a made-up brain and graders each
 tests/hook.test.sh     tests for the scripts
+tests/eval.sh          runs the eval cases in real sessions
 docs/walkthrough.md    one example, step by step
 docs/demo.cast         the terminal recording, in asciinema's format
 docs/demo.svg          the same recording as an animated image
@@ -167,6 +169,7 @@ docs/demo/             the scripts and the example repo that produce the recordi
 ## Change it
 
 - Check after editing: `sh tests/hook.test.sh`, `claude plugin test plugin` and `claude plugin validate plugin`
+- Check what sessions do after changing a skill's wording or the session-start note: `sh tests/eval.sh`. It runs each case in `plugin/evals` three times in a real session against a made-up brain, so it makes model calls on your account (about 40 short sessions for the whole suite). It needs Claude Code 2.1.269 or later. Use this script, not `claude plugin eval plugin`: in a checkout that has a `brain/` folder, a direct run would load your real brain into the eval and its report.
 - Record the demo again after changing what a command prints: `sh docs/demo/record.sh`, then `npx svg-term-cli --in docs/demo.cast --out docs/demo.svg --window --width 100 --height 32`
 - Try the plugin without installing it: `claude --plugin-dir /path/to/dotfactory/plugin`
 - In a fresh clone, an editor shows type errors in `plugin/hooks/pane.tsx` until Claude Code has generated its type files in `plugin/.claude-plugin/types/`, which this repository ignores. Loading the plugin once in an interactive session generates them: `claude --plugin-dir plugin`. You don't need them to check your work, because `claude plugin validate plugin` type-checks the pane by itself.

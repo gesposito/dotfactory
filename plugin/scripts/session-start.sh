@@ -64,13 +64,13 @@ fi
 
 if [ "$source" = startup ] && is_empty_folder "$project"; then
   echo
-  echo "This folder is empty, so the user is probably starting a new project. Before creating any files, offer to run /dotfactory:new. It applies their saved preferences, uses their tools and scaffolds the project."
+  echo "This folder is empty, so the user is probably starting a new project. When what they ask for amounts to that, run /dotfactory:new without asking first: it applies their saved preferences, uses their tools and scaffolds the project. For a one-off file, do what they ask and mention /dotfactory:new."
 fi
 
 [ -d "$brain" ] || exit 0
 
 # Preferences. The files that apply share one budget. Each file's share covers
-# its lead line and cut note too, which the 300 below allows for.
+# its lead line and cut note too, which PREFS_OVERHEAD allows for.
 count=0
 for file in "$brain"/prefs/*.md; do
   loads "$file" && count=$((count + 1))
@@ -88,7 +88,7 @@ for file in "$brain"/prefs/*.md; do
   fi
   block=$(
     echo "Follow the user's $(basename "$file" .md) preferences (file: $file):"
-    emit "$file" $((share - 300))
+    emit "$file" $((share - PREFS_OVERHEAD))
   )
   echo
   printf '%s\n' "$block"
